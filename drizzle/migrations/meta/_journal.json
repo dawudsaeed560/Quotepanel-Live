@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797250781034,
+      "tag": "0000_create_widgets_and_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797251831571,
+      "tag": "0001_restrict_widget_reads",
+      "breakpoints": true
+    }
+  ]
+}
