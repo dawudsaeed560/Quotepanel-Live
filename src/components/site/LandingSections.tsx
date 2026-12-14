@@ -187,15 +187,15 @@ const EMBED_SAMPLE = `<iframe src="https://your-quotepanel-link/embed/qp_yourpan
 
 export function EmbedPreview() {
   return (
-    <section id="embed" className="wire border-t border-border bg-card/40 py-24">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[1fr_1.2fr]">
-        <div>
+    <section id="embed" className="wire overflow-x-hidden border-t border-border bg-card/40 py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-14">
+        <div className="min-w-0">
           <SectionLabel number="04">One-line embed</SectionLabel>
           <Reveal>
-            <h2 className="font-serif text-4xl leading-tight md:text-6xl">
+            <h2 className="font-serif text-3xl leading-tight sm:text-4xl md:text-6xl">
               <Words text="Paste one line. It just sits there, selling." />
             </h2>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
+            <p> className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
               Copy your line from the dashboard and drop it into any page. Change a price later and
               every page updates by itself.
             </p>
