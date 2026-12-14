@@ -36,7 +36,7 @@ const EMBERS = Array.from({ length: 14 }, (_, i): EmberStyle => ({
 
 function letterStyle(order: number, phase: "rise" | "buzz" | "idle"): LetterStyle {
   const style: LetterStyle = { "--d": `${order * 35}ms` };
-  if (phase === "rise") style.animationDelay = `${order * 55}ms`;
+  if (phase === "rise") style.animationDelay = `${order * 22}ms`;
   if (phase === "buzz") style.animationDelay = `${-((order * 137) % 450)}ms`;
   return style;
 }
@@ -163,11 +163,11 @@ export function Hero() {
 
         <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div>
-            <p className="max-w-md leading-relaxed text-muted-foreground animate-in fade-in slide-in-from-bottom-4 fill-mode-both delay-500 duration-700">
+            <p className="max-w-md leading-relaxed text-muted-foreground animate-in fade-in slide-in-from-bottom-4 fill-mode-both delay-150 duration-400">
               Swap your boring contact form for an instant-price panel. Customers flip on the jobs
               they need, see a guide price straight away, and lock in a quote in 60 seconds.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-4 animate-in fade-in slide-in-from-bottom-4 fill-mode-both delay-700 duration-700">
+            <div className="mt-7 flex flex-wrap items-center gap-4 animate-in fade-in slide-in-from-bottom-4 fill-mode-both delay-200 duration-400">
               <Link
                 to="/auth"
                 className="breathe inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:brightness-110"
@@ -185,7 +185,7 @@ export function Hero() {
               {POINTS.map((point, i) => (
                 <li
                   key={point}
-                  style={{ animationDelay: `${900 + i * 120}ms` }}
+                  style={{ animationDelay: `${300 + i * 60}ms` }}
                   className="flex items-center gap-1.5 animate-in fade-in slide-in-from-left-3 fill-mode-both duration-500"
                 >
                   <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> {point}
