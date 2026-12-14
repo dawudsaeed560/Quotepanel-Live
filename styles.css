@@ -1,0 +1,1174 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-dim: var(--dim);
+  --color-socket: var(--socket);
+  --color-whatsapp: var(--whatsapp);
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.25rem;
+  --background: oklch(15.5% 0.006 95);
+  --foreground: oklch(94% 0.01 95);
+  --card: oklch(19% 0.006 95);
+  --card-foreground: oklch(94% 0.01 95);
+  --popover: oklch(19% 0.006 95);
+  --popover-foreground: oklch(94% 0.01 95);
+  --primary: oklch(86% 0.17 98);
+  --primary-foreground: oklch(16% 0.01 95);
+  --secondary: oklch(23% 0.006 95);
+  --secondary-foreground: oklch(94% 0.01 95);
+  --muted: oklch(21% 0.006 95);
+  --muted-foreground: oklch(62% 0.01 95);
+  --accent: oklch(25% 0.01 95);
+  --accent-foreground: oklch(94% 0.01 95);
+  --destructive: oklch(62% 0.2 27);
+  --destructive-foreground: oklch(98% 0 0);
+  --border: oklch(28% 0.006 95);
+  --input: oklch(28% 0.006 95);
+  --ring: oklch(86% 0.17 98);
+  --dim: oklch(24% 0.006 95);
+  --socket: oklch(90% 0.005 95);
+  --whatsapp: oklch(72% 0.19 150);
+  --chart-1: oklch(86% 0.17 98);
+  --chart-2: oklch(60% 0.118 184.704);
+  --chart-3: oklch(39.8% 0.07 227.392);
+  --chart-4: oklch(82.8% 0.189 84.429);
+  --chart-5: oklch(76.9% 0.188 70.08);
+  --sidebar: oklch(19% 0.006 95);
+  --sidebar-foreground: oklch(94% 0.01 95);
+  --sidebar-primary: oklch(86% 0.17 98);
+  --sidebar-primary-foreground: oklch(16% 0.01 95);
+  --sidebar-accent: oklch(25% 0.01 95);
+  --sidebar-accent-foreground: oklch(94% 0.01 95);
+  --sidebar-border: oklch(28% 0.006 95);
+  --sidebar-ring: oklch(86% 0.17 98);
+}
+
+/* Registered as colours so the whole page can fade from one trade's colour to the next. */
+@property --primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2d21f;
+}
+
+@property --ring {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2d21f;
+}
+
+@layer base {
+  html {
+    transition:
+      --primary 0.7s ease,
+      --ring 0.7s ease;
+  }
+
+  /* Menu links land just below the fixed header. */
+  section[id] {
+    scroll-margin-top: 3rem;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+/* Big hollow lettering that fills with light when switched on. */
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--dim);
+}
+
+@utility lit-text {
+  color: var(--primary);
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0 40px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+@utility blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 24px -6px var(--primary);
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0.2;
+  }
+  12% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.4;
+  }
+  22% {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0) rotate(-90deg);
+  }
+  70% {
+    transform: scale(1.12) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@utility flicker {
+  animation: flicker 0.9s ease-out;
+}
+
+@utility pop-in {
+  animation: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* Sections rise into view as they are scrolled to; only once scripts are running. */
+html[data-js] .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html[data-js] .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .flicker,
+  .pop-in {
+    animation: none;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes letter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em) rotate(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wire-run {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes led-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 70%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
+@keyframes spark-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes price-pop {
+  0% {
+    transform: scale(1.07);
+    text-shadow: 0 0 34px color-mix(in oklab, var(--primary) 70%, transparent);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+@keyframes spark-fly {
+  from {
+    opacity: 1;
+    transform: translateY(-30px) scaleY(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-62px) scaleY(0.2);
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes grid-drift {
+  to {
+    background-position: 56px 56px;
+  }
+}
+
+@keyframes knob-up {
+  from {
+    transform: translateY(100%);
+    background-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+  }
+  to {
+    transform: none;
+    background-color: var(--primary);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.letter-rise {
+  display: inline-block;
+  animation: letter-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.grid-drift {
+  animation: grid-drift 14s linear infinite;
+}
+
+.float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.led-pulse {
+  animation: led-pulse 1.8s ease-out infinite;
+}
+
+.caret-blink {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+.spark-ring {
+  animation: spark-ring 0.5s ease-out both;
+}
+
+.price-pop {
+  display: inline-block;
+  transform-origin: left center;
+  animation: price-pop 0.35s ease-out;
+}
+
+.spark-fly {
+  animation: spark-fly 0.7s 0.25s ease-out both;
+}
+
+/* A pulse of current running along the top edge of a section. */
+.wire {
+  position: relative;
+  overflow: clip;
+}
+
+.wire::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  animation: wire-run 7s linear infinite;
+}
+
+/* Mock switches that flip on once their card scrolls into view. */
+.knob-on {
+  animation: knob-up 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: calc(0.4s + var(--i, 0) * 0.18s);
+}
+
+html[data-js] .reveal:not(.in) .knob-on {
+  animation-play-state: paused;
+}
+
+/* Headings whose words rise one after another. */
+html[data-js] .reveal .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.6em) rotate(2deg);
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+html[data-js] .reveal.in .word {
+  opacity: 1;
+  transform: none;
+}
+
+/* Every main button: a sweep of light, a nudging arrow and a press. */
+:is(a, button).bg-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+:is(a, button).bg-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    color-mix(in oklab, white 45%, transparent) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+:is(a, button).bg-primary:hover::after {
+  transform: translateX(120%);
+}
+
+:is(a, button).bg-primary svg {
+  transition: transform 0.25s ease;
+}
+
+:is(a, button).bg-primary:hover svg {
+  transform: translateX(3px);
+}
+
+:is(a, button).bg-primary:active {
+  scale: 0.97;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px 0;
+  height: 1px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.nav-link {
+  transition: color 0.3s ease;
+}
+
+.nav-link[data-active="true"] {
+  color: var(--foreground);
+}
+
+/* Custom cursor: a dot that tracks the pointer and a ring that trails it. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: 0;
+  will-change: transform;
+  transition:
+    opacity 0.2s,
+    width 0.2s,
+    height 0.2s,
+    margin 0.2s,
+    background-color 0.2s,
+    border-radius 0.2s;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--primary);
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid var(--primary);
+}
+
+.cursor[data-visible="1"] .cursor-dot,
+.cursor[data-visible="1"] .cursor-ring {
+  opacity: 1;
+}
+
+.cursor[data-state="hover"] .cursor-ring {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background: color-mix(in oklab, var(--primary) 18%, transparent);
+}
+
+.cursor[data-state="hover"] .cursor-dot {
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+}
+
+.cursor[data-state="text"] .cursor-ring {
+  opacity: 0;
+}
+
+.cursor[data-state="text"] .cursor-dot {
+  width: 2px;
+  height: 22px;
+  margin: -11px 0 0 -1px;
+  border-radius: 1px;
+}
+
+.cursor[data-down="1"] .cursor-ring {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  background: color-mix(in oklab, var(--primary) 35%, transparent);
+}
+
+/* ---------- Power-up: the hero switch buzzes, then lights the page ---------- */
+
+@keyframes letter-buzz {
+  0%,
+  18%,
+  34%,
+  52%,
+  70% {
+    color: transparent;
+    text-shadow: none;
+  }
+  10%,
+  26%,
+  44%,
+  60%,
+  84% {
+    color: var(--primary);
+    text-shadow: 0 0 40px color-mix(in oklab, var(--primary) 50%, transparent);
+  }
+}
+
+@keyframes power-jitter {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-2px, 1px);
+  }
+  40% {
+    transform: translate(2px, -1px);
+  }
+  60% {
+    transform: translate(-1px, -2px);
+  }
+  80% {
+    transform: translate(1px, 2px);
+  }
+}
+
+@keyframes switch-buzz {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  25% {
+    transform: translate(-2px, 1px) rotate(-4deg);
+    box-shadow: 0 0 18px -4px var(--primary);
+  }
+  50% {
+    transform: translate(2px, -1px) rotate(3deg);
+  }
+  75% {
+    transform: translate(-1px, -1px) rotate(-2deg);
+    box-shadow: 0 0 26px -2px var(--primary);
+  }
+}
+
+@keyframes knob-buzz {
+  0%,
+  100% {
+    transform: translateY(100%);
+    background-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+  }
+  30% {
+    transform: translateY(55%);
+    background-color: var(--primary);
+  }
+  55% {
+    transform: translateY(90%);
+  }
+  80% {
+    transform: translateY(35%);
+    background-color: var(--primary);
+  }
+}
+
+@keyframes power-flash {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(24px, -70vh);
+  }
+}
+
+@keyframes scan-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(900%);
+  }
+}
+
+@keyframes cursor-ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(7);
+  }
+}
+
+.hero-letter {
+  display: inline-block;
+  transition:
+    all 0.5s var(--d, 0ms),
+    transform 0.25s 0ms;
+}
+
+.hero-letter:hover {
+  transform: translateY(-5%) rotate(-3deg);
+}
+
+.letter-buzz {
+  animation: letter-buzz 0.45s steps(1) infinite;
+}
+
+.power-jitter {
+  animation: power-jitter 0.12s linear infinite;
+}
+
+.switch-buzz {
+  animation: switch-buzz 0.14s linear infinite;
+}
+
+.knob-buzz {
+  animation: knob-buzz 0.32s steps(1) infinite;
+}
+
+.spark-buzz {
+  animation: spark-fly 0.33s linear infinite;
+}
+
+.spark-now {
+  animation-delay: 0s;
+}
+
+.power-flash {
+  animation: power-flash 0.7s ease-out both;
+}
+
+.ember {
+  animation: ember-rise var(--dur, 8s) linear infinite;
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 40s;
+}
+
+/* A band of light sweeping down a card. */
+.scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 12%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--primary) 10%, transparent),
+    transparent
+  );
+  pointer-events: none;
+  animation: scan-down 5s linear infinite;
+}
+
+/* List rows that slide in one after another once their card is in view. */
+.stagger-item {
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+  transition-delay: calc(0.3s + var(--i, 0) * 110ms);
+}
+
+.stagger-item:hover {
+  transition-delay: 0s;
+  transition-duration: 0.3s;
+}
+
+html[data-js] .reveal:not(.in) .stagger-item {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+/* Giant hollow word that lights up letter by letter. */
+.power-word span {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--dim);
+  transition:
+    color 0.4s,
+    text-shadow 0.4s,
+    transform 0.4s;
+  transition-delay: calc(0.2s + var(--i, 0) * 70ms);
+}
+
+html[data-js] .reveal:not(.in) .power-word span {
+  transform: translateY(0.2em);
+}
+
+html[data-js] .reveal.in .power-word span {
+  color: var(--primary);
+  text-shadow: 0 0 40px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.cursor-ripple {
+  position: fixed;
+  z-index: 9998;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 1.5px solid var(--primary);
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: cursor-ripple 0.5s ease-out forwards;
+}
+
+/* ---------- Trade colour switch and the self-running footer ---------- */
+
+@keyframes accent-wave {
+  from {
+    opacity: 0.22;
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    opacity: 0;
+    clip-path: circle(120% at 50% 50%);
+  }
+}
+
+@keyframes word-wave {
+  0%,
+  45%,
+  100% {
+    transform: none;
+    text-shadow: 0 0 40px color-mix(in oklab, var(--primary) 50%, transparent);
+  }
+  18% {
+    transform: translateY(-7%) scale(1.05);
+    text-shadow:
+      0 0 80px var(--primary),
+      0 0 14px color-mix(in oklab, white 70%, var(--primary));
+  }
+}
+
+@keyframes knob-loop {
+  0%,
+  40%,
+  100% {
+    transform: translateY(100%);
+    background-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+    box-shadow: none;
+  }
+  50%,
+  90% {
+    transform: none;
+    background-color: var(--primary);
+    box-shadow: 0 0 14px -2px var(--primary);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+.accent-wave {
+  animation: accent-wave 0.9s ease-out both;
+}
+
+html[data-js] .reveal.in .power-word span {
+  animation: word-wave 3.4s ease-in-out infinite;
+  animation-delay: calc(1.6s + var(--i, 0) * 110ms);
+}
+
+.knob-loop {
+  transform: translateY(100%);
+  background-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+  animation: knob-loop 4.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) infinite;
+  animation-delay: calc(var(--i, 0) * 0.28s);
+}
+
+.breathe {
+  animation: breathe 2.6s ease-out infinite;
+}
+
+/* ---------- Shock: a jolt of current before the trade colour changes ---------- */
+
+/* The lights dip, then surge back in a flash, while the section gives a small jolt. */
+@keyframes shock-dip {
+  0%,
+  55%,
+  100% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shock-flash {
+  0%,
+  50%,
+  100% {
+    opacity: 0;
+  }
+  68% {
+    opacity: 0.16;
+  }
+}
+
+@keyframes shock-jolt {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3px, 1px);
+  }
+  40% {
+    transform: translate(3px, -1px);
+  }
+  60% {
+    transform: translate(-2px, 0);
+  }
+  80% {
+    transform: translate(1px, 1px);
+  }
+}
+
+@keyframes trade-shock {
+  0%,
+  100% {
+    transform: translateX(0);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  25% {
+    transform: translateX(-2px);
+    box-shadow: 0 0 16px -4px var(--primary);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-1px);
+    box-shadow: 0 0 10px -4px var(--primary);
+  }
+}
+
+.shock-flash {
+  animation: shock-flash 0.36s ease-out both;
+}
+
+.shock-dip {
+  animation: shock-dip 0.36s ease-out both;
+}
+
+.shock-jolt {
+  animation: shock-jolt 0.34s linear both;
+}
+
+.trade-shock {
+  z-index: 1;
+  animation: trade-shock 0.36s ease-out both;
+}
+
+/* ---------- Small touches: menu drop-in, section labels, back to top ---------- */
+
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes arrow-bob {
+  0%,
+  100% {
+    transform: translateY(1px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes menu-row {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+.menu-row {
+  animation: menu-row 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Question rows: a bar of current grows down the open one. */
+.faq-item {
+  position: relative;
+}
+
+.faq-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--primary);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s ease;
+}
+
+.faq-item[data-state="open"]::before {
+  transform: scaleY(1);
+}
+
+/* Smooth scrolling library hooks. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.nav-drop {
+  animation: nav-drop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--i, 0) * 80ms);
+}
+
+.arrow-bob {
+  animation: arrow-bob 1.6s ease-in-out infinite;
+}
+
+/* Section labels: the number pops and the line draws itself out. */
+.label-line {
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
+}
+
+.label-number {
+  display: inline-block;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) 0.1s,
+    opacity 0.5s 0.1s;
+}
+
+html[data-js] .reveal:not(.in) .label-line {
+  transform: scaleX(0);
+}
+
+html[data-js] .reveal:not(.in) .label-number {
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+}
+
+/* The "Pause animations" button stops everything that loops. */
+html[data-motion="off"]
+  :is(
+    .marquee,
+    .grid-drift,
+    .float-slow,
+    .led-pulse,
+    .caret-blink,
+    .ember,
+    .letter-buzz,
+    .power-jitter,
+    .switch-buzz,
+    .knob-buzz,
+    .spark-buzz,
+    .knob-loop,
+    .breathe,
+    .arrow-bob
+  ),
+html[data-motion="off"] .reveal.in .power-word span,
+html[data-motion="off"] .scan::after,
+html[data-motion="off"] .wire::before {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .grid-drift,
+  .float-slow,
+  .led-pulse,
+  .caret-blink,
+  .letter-rise,
+  .spark-ring,
+  .spark-fly,
+  .price-pop,
+  .knob-on,
+  .ember,
+  .letter-buzz,
+  .power-jitter,
+  .switch-buzz,
+  .knob-buzz,
+  .spark-buzz,
+  .power-flash,
+  .knob-loop,
+  .breathe,
+  .arrow-bob,
+  .nav-drop,
+  .menu-row,
+  .shock-jolt,
+  html[data-js] .reveal.in .power-word span,
+  .scan::after,
+  .wire::before {
+    animation: none;
+  }
+
+  html {
+    transition: none;
+  }
+
+  .accent-wave,
+  .shock-overlay {
+    display: none;
+  }
+
+  .trade-shock {
+    animation: none;
+  }
+
+  .label-line,
+  .label-number {
+    transition: none;
+  }
+
+  html[data-js] .reveal:not(.in) :is(.label-line, .label-number) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ember,
+  .power-flash,
+  .spark-buzz,
+  .scan::after {
+    display: none;
+  }
+
+  .hero-letter,
+  .stagger-item,
+  .power-word span {
+    transition: none;
+  }
+
+  .hero-letter:hover {
+    transform: none;
+  }
+
+  html[data-js] .reveal:not(.in) .stagger-item,
+  html[data-js] .reveal:not(.in) .power-word span {
+    opacity: 1;
+    transform: none;
+  }
+
+  .spark-fly,
+  .spark-ring {
+    display: none;
+  }
+
+  html[data-js] .reveal .word {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  :is(a, button).bg-primary::after {
+    display: none;
+  }
+}
