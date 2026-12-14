@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export type Power = "off" | "buzz" | "on";
 
-const BUZZ_MS = 1300;
+const BUZZ_MS = 450;
 const CALM_MS = 300;
 const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7];
 const BUZZ_SPARKS = [-50, 20, 70];
