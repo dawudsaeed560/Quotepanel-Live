@@ -195,7 +195,7 @@ export function EmbedPreview() {
             <h2 className="font-serif text-3xl leading-tight sm:text-4xl md:text-6xl">
               <Words text="Paste one line. It just sits there, selling." />
             </h2>
-            <p> className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
               Copy your line from the dashboard and drop it into any page. Change a price later and
               every page updates by itself.
             </p>
