@@ -68,8 +68,10 @@ function AuthPage() {
           },
         });
         if (signUpError) return setError(signUpError.message);
-        if (data.session) return await navigate({ to: "/dashboard" });
-        return setConfirmSentTo(email);
+if (data.session) return await navigate({ to: "/dashboard" });
+const { data: loginData } = await supabase.auth.signInWithPassword({ email, password: form.password });
+if (loginData?.session) return await navigate({ to: "/dashboard" });
+return setConfirmSentTo(email);
       }
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email,
