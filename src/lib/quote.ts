@@ -40,10 +40,17 @@ export const leadInputSchema = z.object({
     .trim()
     .max(30)
     .refine(isValidPhone, "Please enter a valid phone number."),
-  postcode: z.string().trim().min(3, "Please enter your postcode.").max(20),
+  postcode: z
+    .string()
+    .trim()
+    .min(3, "Please enter your postcode.")
+    .max(20)
+    .refine(isValidPostcode, "Please enter a full UK postcode, e.g. M1 1AA."),
   notes: z.string().trim().max(400),
   selectedIds: z.array(z.string().min(1).max(40)).min(1, "Select at least one job first.").max(40),
   payment_method: z.literal("cash"),
+  // Honeypot: hidden from people, so anything in here was filled by a bot.
+  website: z.string().max(200).optional(),
 });
 export type LeadInput = z.infer<typeof leadInputSchema>;
 
@@ -61,6 +68,11 @@ export type SubmitResult = { ok: true; receipt: LeadReceipt } | { ok: false; err
 /** A phone number needs at least 10 digits. */
 export function isValidPhone(phone: string): boolean {
   return phone.replace(/\D/g, "").length >= 10;
+}
+
+/** A full UK postcode, e.g. "M1 1AA", "SW1A 1AA" or "ec1a1bb". */
+export function isValidPostcode(postcode: string): boolean {
+  return /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(postcode.trim());
 }
 
 /** Keeps only well-formed services from stored panel data. */

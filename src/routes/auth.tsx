@@ -26,7 +26,7 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
-type Mode = "signup" | "login";
+type Mode = "signup" | "login" | "forgot";
 
 const FIELD =
   "w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-hidden";
@@ -39,6 +39,7 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [confirmSentTo, setConfirmSentTo] = useState("");
+  const [resetSentTo, setResetSentTo] = useState("");
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
@@ -54,10 +55,25 @@ function AuthPage() {
       return setError("Please enter your business name.");
     }
     if (!/^\S+@\S+\.\S+$/.test(email)) return setError("Please enter a valid email address.");
-    if (form.password.length < 6) return setError("Password needs at least 6 characters.");
+    if (mode !== "forgot" && form.password.length < 6) {
+      return setError("Password needs at least 6 characters.");
+    }
 
     setBusy(true);
     try {
+      if (mode === "forgot") {
+        const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (resetError) {
+          return setError(
+            resetError.message.toLowerCase().includes("rate")
+              ? "Too many reset emails requested. Please wait a few minutes and try again."
+              : "Could not send the reset link. Please try again.",
+          );
+        }
+        return setResetSentTo(email);
+      }
       if (mode === "signup") {
         const { data, error: signUpError } = await supabase.auth.signUp({
           email,
@@ -68,10 +84,13 @@ function AuthPage() {
           },
         });
         if (signUpError) return setError(signUpError.message);
-if (data.session) return await navigate({ to: "/dashboard" });
-const { data: loginData } = await supabase.auth.signInWithPassword({ email, password: form.password });
-if (loginData?.session) return await navigate({ to: "/dashboard" });
-return setConfirmSentTo(email);
+        if (data.session) return await navigate({ to: "/dashboard" });
+        const { data: loginData } = await supabase.auth.signInWithPassword({
+          email,
+          password: form.password,
+        });
+        if (loginData?.session) return await navigate({ to: "/dashboard" });
+        return setConfirmSentTo(email);
       }
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email,
@@ -119,42 +138,71 @@ return setConfirmSentTo(email);
               Go to log in
             </button>
           </div>
+        ) : resetSentTo ? (
+          <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300">
+            <span className="pop-in grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground">
+              <MailCheck className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <h1 className="font-serif text-3xl leading-tight">Check your inbox.</h1>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              If an account exists for <span className="text-foreground">{resetSentTo}</span>, we
+              sent a link to choose a new password. The link expires after a short while.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setResetSentTo("");
+                setMode("login");
+              }}
+              className="w-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:brightness-110"
+            >
+              Back to log in
+            </button>
+          </div>
         ) : (
           <>
-            <div className="mb-6 grid grid-cols-2 gap-1 border border-border bg-background p-1">
-              {(
-                [
-                  ["signup", "Start free trial"],
-                  ["login", "Log in"],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-pressed={mode === key}
-                  onClick={() => {
-                    setMode(key);
-                    setError("");
-                  }}
-                  className={cn(
-                    "py-2 text-xs font-semibold uppercase tracking-wider transition-colors",
-                    mode === key
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            {mode !== "forgot" ? (
+              <div className="mb-6 grid grid-cols-2 gap-1 border border-border bg-background p-1">
+                {(
+                  [
+                    ["signup", "Start free trial"],
+                    ["login", "Log in"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={mode === key}
+                    onClick={() => {
+                      setMode(key);
+                      setError("");
+                    }}
+                    className={cn(
+                      "py-2 text-xs font-semibold uppercase tracking-wider transition-colors",
+                      mode === key
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
 
             <h1 className="font-serif text-3xl leading-tight">
-              {mode === "signup" ? "Create your quote panel." : "Welcome back."}
+              {mode === "signup"
+                ? "Create your quote panel."
+                : mode === "forgot"
+                  ? "Reset your password."
+                  : "Welcome back."}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {mode === "signup"
                 ? "14-day free trial. Ready to embed in 60 seconds."
-                : "Log in to edit prices and see incoming quotes."}
+                : mode === "forgot"
+                  ? "Enter your account email and we'll send you a reset link."
+                  : "Log in to edit prices and see incoming quotes."}
             </p>
 
             <form
@@ -193,21 +241,37 @@ return setConfirmSentTo(email);
                   className={FIELD}
                 />
               </div>
-              <div>
-                <label htmlFor="auth-password" className={LABEL}>
-                  Password
-                </label>
-                <input
-                  id="auth-password"
-                  type="password"
-                  autoComplete={mode === "signup" ? "new-password" : "current-password"}
-                  maxLength={120}
-                  placeholder="Min 6 characters"
-                  value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  className={FIELD}
-                />
-              </div>
+              {mode !== "forgot" ? (
+                <div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <label htmlFor="auth-password" className={LABEL}>
+                      Password
+                    </label>
+                    {mode === "login" ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMode("forgot");
+                          setError("");
+                        }}
+                        className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                      >
+                        Forgot password?
+                      </button>
+                    ) : null}
+                  </div>
+                  <input
+                    id="auth-password"
+                    type="password"
+                    autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                    maxLength={120}
+                    placeholder="Min 6 characters"
+                    value={form.password}
+                    onChange={(e) => setForm({ ...form, password: e.target.value })}
+                    className={FIELD}
+                  />
+                </div>
+              ) : null}
 
               {error ? (
                 <p role="alert" className="text-sm text-destructive">
@@ -220,8 +284,27 @@ return setConfirmSentTo(email);
                 disabled={busy}
                 className="w-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-50"
               >
-                {busy ? "Please wait…" : mode === "signup" ? "Create my panel" : "Log in"}
+                {busy
+                  ? "Please wait…"
+                  : mode === "signup"
+                    ? "Create my panel"
+                    : mode === "forgot"
+                      ? "Send reset link"
+                      : "Log in"}
               </button>
+
+              {mode === "forgot" ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("login");
+                    setError("");
+                  }}
+                  className="w-full text-center text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                >
+                  Back to log in
+                </button>
+              ) : null}
             </form>
           </>
         )}

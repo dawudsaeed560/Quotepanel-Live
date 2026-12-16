@@ -42,7 +42,9 @@ function Dashboard() {
   const signOut = async () => {
     await queryClient.cancelQueries();
     queryClient.clear();
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+    // Even if the network call failed, clear this device's session so logout is real.
+    if (error) await supabase.auth.signOut({ scope: "local" });
     await navigate({ to: "/auth", replace: true });
   };
 

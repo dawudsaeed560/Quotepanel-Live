@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   computeTotal,
   isValidPhone,
+  isValidPostcode,
   leadInputSchema,
   pickItems,
   whatsappLink,
@@ -53,6 +54,27 @@ describe("quote request", () => {
 
   it("needs at least one service", () => {
     expect(leadInputSchema.safeParse({ ...valid, selectedIds: [] }).success).toBe(false);
+  });
+
+  it("needs a full UK postcode", () => {
+    expect(isValidPostcode("M1 1AA")).toBe(true);
+    expect(isValidPostcode("SW1A 1AA")).toBe(true);
+    expect(isValidPostcode("ec1a1bb")).toBe(true);
+    expect(isValidPostcode("12345")).toBe(false);
+    expect(leadInputSchema.safeParse({ ...valid, postcode: "M1" }).success).toBe(false);
+  });
+
+  it("limits field lengths", () => {
+    expect(leadInputSchema.safeParse({ ...valid, customer_name: "A".repeat(81) }).success).toBe(false);
+    expect(leadInputSchema.safeParse({ ...valid, notes: "A".repeat(401) }).success).toBe(false);
+    expect(leadInputSchema.safeParse({ ...valid, phone: "0".repeat(31) }).success).toBe(false);
+    expect(leadInputSchema.safeParse({ ...valid, selectedIds: ["a", "b", "c", "d"].map((id) => id.repeat(41)) }).success).toBe(false);
+  });
+
+  it("accepts an optional honeypot field and rejects an oversized one", () => {
+    expect(leadInputSchema.safeParse(valid).success).toBe(true);
+    expect(leadInputSchema.safeParse({ ...valid, website: "http://spam.example" }).success).toBe(true);
+    expect(leadInputSchema.safeParse({ ...valid, website: "x".repeat(201) }).success).toBe(false);
   });
 });
 

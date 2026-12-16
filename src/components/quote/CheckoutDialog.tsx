@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import {
   gbp,
   isValidPhone,
+  isValidPostcode,
   type LeadReceipt,
   type PublicWidget,
   type QuoteItem,
@@ -27,7 +28,7 @@ type Props = {
   onSubmit?: QuoteSubmit;
 };
 
-const EMPTY_FORM = { customer_name: "", phone: "", postcode: "", notes: "" };
+const EMPTY_FORM = { customer_name: "", phone: "", postcode: "", notes: "", website: "" };
 
 const FIELD =
   "w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-hidden";
@@ -65,7 +66,9 @@ export function CheckoutDialog({
     event.preventDefault();
     if (form.customer_name.trim().length < 2) return setError("Please enter your name.");
     if (!isValidPhone(form.phone)) return setError("Please enter a valid phone number.");
-    if (form.postcode.trim().length < 3) return setError("Please enter your postcode.");
+    if (!isValidPostcode(form.postcode)) {
+      return setError("Please enter a full UK postcode, e.g. M1 1AA.");
+    }
     setError("");
     return setStep("pay");
   };
@@ -188,6 +191,19 @@ export function CheckoutDialog({
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
                 className={FIELD}
+              />
+            </div>
+            {/* Spam trap: hidden from people and assistive tech, so only bots fill it. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+              <label htmlFor="qp-website">Website</label>
+              <input
+                id="qp-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form.website}
+                onChange={(e) => setForm({ ...form, website: e.target.value })}
               />
             </div>
             {error ? (
